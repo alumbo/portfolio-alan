@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Matthieu Chavigny, Senior Software Engineer in health tech: Biokub, Folo, Ryse, Lucis, Zoī.">
+<meta property="og:title" content="Matthieu Chavigny · Portfolio">
+<meta property="og:description" content="Senior Software Engineer in health tech: Biokub, Folo, Ryse, Lucis, Zoī.">
+<meta property="og:image" content="https://alan.bonjour.website/img/hero.jpg">
+<meta name="robots" content="noindex">
+<title>Matthieu Chavigny · Portfolio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0e1c44">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0e1c44;
+    --blue: #1d377f;
+    --blue-2: #2c4fae;
+    --sky: #d9e1f4;
+    --mist: #eff3fb;
+    --ink: #1a1f36;
+    --muted: #5a6180;
+    --faint: #9097b3;
+    --line: #e3e8f4;
+    --bg: #ffffff;
+    --card: #ffffff;
+    --bar: #f3f5fa;
+    --hero-bg: #f6f7fb;
+    --dot: #d5dae6;
+    --play: #01875f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --navy: #eef2ff; --blue: #6f8fe8; --blue-2: #8aa4ee; --sky: #2b3763; --mist: #141c38;
+      --ink: #dfe4f5; --muted: #a6afcc; --faint: #7d86a6; --line: #252d4a;
+      --bg: #0b1020; --card: #121931; --bar: #161e38; --hero-bg: #10172e; --dot: #39436a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --navy: #eef2ff; --blue: #6f8fe8; --blue-2: #8aa4ee; --sky: #2b3763; --mist: #141c38;
+    --ink: #dfe4f5; --muted: #a6afcc; --faint: #7d86a6; --line: #252d4a;
+    --bg: #0b1020; --card: #121931; --bar: #161e38; --hero-bg: #10172e; --dot: #39436a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--ink); background: var(--bg);
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(180deg, var(--hero-bg) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
+    padding-block: 56px 48px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); max-width: 1080px; margin: 0 auto;
+  }
+  .hero-photo { border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(14,28,68,.35); }
+  .hero-photo img { width: 100%; height: auto; }
+  .kicker {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--blue); background: var(--mist); border: 1px solid var(--sky);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  h1 { text-wrap: balance; font-size: clamp(38px, 5vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: var(--navy); margin-top: 18px; font-weight: 800; }
+  .role { margin-top: 10px; font-size: 19px; font-weight: 600; color: var(--blue); }
+  .lede { margin-top: 18px; font-size: 17px; color: var(--muted); max-width: 46ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; border: 1.5px solid var(--blue); color: var(--blue); background: var(--card);
+  }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(1.05); }
+  .scroll-hint { margin-top: 30px; font-size: 13px; color: var(--faint); display: flex; align-items: center; gap: 8px; }
+
+  /* ---------- why ---------- */
+  .why { padding-block: 64px 24px; }
+  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.02em; line-height: 1.15; color: var(--navy); margin-top: 10px; text-wrap: balance; max-width: 30ch; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .why-card { background: var(--mist); border: 1px solid var(--sky); border-radius: 18px; padding: 22px; }
+  .why-card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .why-card p { font-size: 15px; color: var(--muted); }
+
+  /* ---------- timeline ---------- */
+  .timeline { padding-block: 40px 80px; }
+  .tl { position: relative; margin-top: 36px; }
+  .tl::before {
+    content: ""; position: absolute; left: 118px; top: 6px; bottom: 0; width: 2px;
+    background: linear-gradient(var(--sky), var(--sky) 85%, transparent);
+  }
+  .entry { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 54px; padding-bottom: 64px; position: relative; }
+  .entry > div { min-width: 0; }
+  .when { position: sticky; top: 24px; align-self: start; text-align: right; font-weight: 800; color: var(--blue); font-size: 15px; line-height: 1.3; padding-top: 2px; }
+  .when small { display: block; font-weight: 600; color: var(--faint); font-size: 12px; margin-top: 4px; }
+  .entry::before {
+    content: ""; position: absolute; left: 112px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--blue);
+  }
+  .entry.feature::before { background: var(--blue); box-shadow: 0 0 0 6px var(--mist); }
+  .co { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .co h3 { font-size: 26px; letter-spacing: -0.02em; color: var(--navy); }
+  .co .title { font-weight: 600; color: var(--ink); }
+  .co .link { font-size: 14px; }
+  .ctx { color: var(--muted); margin-top: 4px; }
+  .points { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+  .points li { position: relative; padding-left: 20px; }
+  .points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .points a, .ctx a, .story a, .co a { overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--blue); background: var(--mist); border: 1px solid var(--sky); padding: 3px 10px; border-radius: 999px; }
+
+  .shot { margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(14,28,68,.35); background: var(--card); }
+  .browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); display: block; }
+  .browser-bar span { margin-left: 10px; font-size: 12px; color: var(--faint); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; }
+  .gallery { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 22px; }
+  .gallery .shot { margin-top: 0; }
+  .gallery .stack { display: grid; gap: 14px; }
+  figcaption { font-size: 13px; color: var(--faint); padding: 8px 12px; border-top: 1px solid var(--line); background: var(--card); }
+
+  .slider { position: relative; margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 18px 40px -24px rgba(14,28,68,.35); }
+  .slider .browser-bar em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+  .slide img { width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: contain; background: var(--card); }
+  .slide figcaption { font-size: 14px; color: var(--muted); padding: 12px 16px 44px; border-top: 1px solid var(--line); }
+  .nav { position: absolute; top: calc(50% - 34px); transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(14,28,68,.4); display: grid; place-items: center; padding-bottom: 3px; }
+  .nav:hover { background: var(--mist); }
+  .nav:focus-visible, .dot:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .nav.prev { left: 12px; } .nav.next { right: 12px; }
+  .dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 999px; border: 0; background: var(--sky); cursor: pointer; padding: 0; transition: width .2s ease, background .2s ease; }
+  .dot[aria-current="true"] { width: 24px; background: var(--blue); }
+  .demo-note { font-size: 13px; color: var(--faint); margin-top: 8px; }
+  @media (max-width: 640px) { .nav { display: none; } }
+  .ryse-stage { background: #fff3ee; padding: 28px; display: flex; justify-content: center; color-scheme: light; }
+  .ra { --ra-ink: #1f2024; --ra-muted: #9a9ca3; --ra-line: #ece8e1; --ra-surface: #f4f2ee; --ra-gold: #b59e7d;
+    width: 100%; max-width: 460px; height: 380px; display: flex; flex-direction: column; overflow: hidden;
+    background: #fff; border: 1px solid #ffd2c6; border-radius: 20px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(255,110,73,.10);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ra-ink); }
+  .ra-head { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ra-line); padding-bottom: 12px; font-size: 15px; font-weight: 600; }
+  .ra-gold { color: var(--ra-gold); }
+  .ra-feed { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; overflow: hidden; padding: 12px 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px); mask-image: linear-gradient(to bottom, transparent 0, #000 36px); }
+  .ra-input { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--ra-line); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+  .ra-draft { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ra-muted); }
+  .ra-draft.typing { color: var(--ra-ink); }
+  .ra-row { display: flex; animation: raIn .25s ease both; }
+  .ra-row.me { justify-content: flex-end; }
+  .ra-bubble { max-width: 88%; border-radius: 14px; padding: 8px 14px; font-size: 13px; line-height: 1.35; }
+  .me .ra-bubble { background: var(--ra-ink); color: #fff; border-bottom-right-radius: 4px; }
+  .bot .ra-bubble { background: var(--ra-surface); color: var(--ra-ink); border-bottom-left-radius: 4px; padding: 10px 14px; }
+  .ra-card { width: 88%; border: 1px solid var(--ra-line); background: #fff; border-radius: 14px; border-bottom-left-radius: 4px; padding: 12px 14px; font-size: 13px; line-height: 1.35; }
+  .ra-card .t { font-weight: 600; }
+  .ra-card .l { margin-top: 4px; color: #6b6d73; }
+  .ra-card b, .ra-bubble b { font-weight: 600; color: var(--ra-ink); }
+  .ra-card .ok { margin-top: 10px; font-weight: 600; color: #3d7a52; }
+  .ra-btns { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+  .ra-btns span { border-radius: 8px; padding: 6px 12px; font-weight: 600; }
+  .ra-btns .no { border: 1px solid var(--ra-line); }
+  .ra-btns .yes { background: var(--ra-gold); color: #fff; transition: transform .15s ease, filter .15s ease; }
+  .ra-btns .yes.pressed { transform: scale(.95); filter: brightness(.9); }
+  .ra-dots { display: flex; gap: 4px; background: var(--ra-surface); border-radius: 14px; border-bottom-left-radius: 4px; padding: 12px 14px; }
+  .ra-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ra-muted); animation: raDot 1s infinite ease-in-out; }
+  .ra-dots i:nth-child(2) { animation-delay: .16s; } .ra-dots i:nth-child(3) { animation-delay: .32s; }
+  @keyframes raIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes raDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .ra-row, .ra-dots i { animation: none; } }
+  @media (max-width: 640px) { .ryse-stage { padding: 14px; } }
+  .zoi-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; align-items: start; margin-top: 18px; }
+  .zoi-grid .story { margin-top: 0; }
+  .zoi-photo { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(14,28,68,.35); background: var(--card); }
+  .zoi-photo img { width: 100%; height: auto; }
+  .zoi-photo figcaption { font-size: 12px; }
+  @media (max-width: 900px) { .zoi-grid { grid-template-columns: 1fr; } .zoi-photo { max-width: 280px; } }
+  .lucis-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: center; }
+  .lucis-photo { margin: 0; }
+  .lucis-photo img { width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(14,28,68,.22)); }
+  @media (max-width: 900px) { .lucis-grid { grid-template-columns: 1fr; } .lucis-photo { max-width: 220px; } }
+  .liri-flow { margin: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 14px 10px 0; overflow-x: auto; }
+  .liri-flow pre.mermaid { margin: 0; display: flex; justify-content: center; font-family: inherit; }
+  .liri-flow figcaption { border-top: 1px solid var(--line); margin-top: 10px; font-size: 12px; }
+  .agency-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .ag { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .ag img { width: 100%; height: auto; aspect-ratio: 530 / 345; object-fit: cover; object-position: top; }
+  .ag figcaption { font-size: 12px; line-height: 1.35; color: var(--muted); padding: 8px 10px; border-top: 1px solid var(--line); }
+  .ag figcaption strong { display: block; color: var(--navy); font-size: 13px; }
+  @media (max-width: 900px) { .agency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .relyfe { margin: 18px 0 0; }
+  .relyfe-devices { display: flex; align-items: flex-end; gap: 16px; }
+  .relyfe-devices .d { flex: 3.5 1 0; min-width: 0; height: auto; }
+  .relyfe-devices .m { flex: 1 1 0; min-width: 0; height: auto; }
+  .relyfe figcaption { font-size: 13px; color: var(--faint); margin-top: 6px; }
+  .bousteur { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .bousteur img { width: 100%; height: auto; }
+  .pong { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #222; }
+  .pong-frame { width: 245px; height: 202px; overflow: hidden; }
+  .pong iframe { display: block; width: 340px; height: 280px; border: 0; transform: scale(.72); transform-origin: top left; }
+  .pong-grid { grid-template-columns: minmax(0, 1fr) 247px; align-items: start; }
+  @media (max-width: 900px) { .pong-grid { grid-template-columns: 1fr; } .pong, .pong-grid .bousteur { max-width: 247px; } }
+  .pong figcaption { font-size: 12px; padding: 8px 10px; background: var(--card); border-top: 1px solid var(--line); }
+  .amz-thumbs { margin-top: 16px; max-width: 360px; }
+  .amz-thumbs img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .co .link + .link { margin-left: 2px; }
+  .aol { margin: 14px 0 0; max-width: 220px; }
+  .aol img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .aol figcaption { font-size: 12px; color: var(--faint); margin-top: 4px; }
+  .team-photo { margin: 22px 0 0; }
+  .team-photo img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .team-photo figcaption { margin-top: 12px; display: grid; gap: 4px; }
+  .team-photo .q { font-size: 17px; line-height: 1.45; font-weight: 600; color: var(--navy); font-style: italic; text-wrap: balance; }
+  .team-photo .who { font-size: 13px; color: var(--faint); }
+  .side-toggle { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-radius: 999px; background: var(--card); color: var(--navy); border: 1px solid var(--line); box-shadow: 0 10px 30px -10px rgba(14,28,68,.35); font: 600 13px "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
+  .side-toggle:hover { border-color: var(--sky); }
+  .side-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .side-toggle .track { width: 36px; height: 20px; border-radius: 999px; background: var(--sky); position: relative; transition: background .2s; flex-shrink: 0; }
+  .side-toggle .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+  .side-toggle[aria-checked="true"] .track { background: var(--blue); }
+  .side-toggle[aria-checked="true"] .track::after { transform: translateX(16px); }
+  .hide-side .side { display: none; }
+  .entry.side { scroll-margin-top: 24px; }
+  .side-toggle.inline { position: static; flex-shrink: 0; box-shadow: none; }
+  .side-more { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--mist); border: 1px solid var(--sky); border-radius: 18px; padding: 22px; }
+  .side-more h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .side-more p { font-size: 15px; color: var(--muted); max-width: 60ch; }
+  .clinical { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .clinical h3 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+  .clinical ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink); font-size: 15px; }
+  .clinical .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15px; }
+  .commit { margin-top: 18px; border-left: 4px solid var(--blue); background: var(--mist); border-radius: 0 14px 14px 0; padding: 16px 20px; color: var(--ink); font-size: 16px; }
+  .quote { margin-top: 18px; background: var(--mist); border-left: 4px solid var(--blue); border-radius: 0 14px 14px 0; padding: 16px 20px; color: var(--ink); }
+  .story { margin-top: 18px; display: grid; gap: 12px; color: var(--ink); }
+  .story p { max-width: 70ch; }
+
+  /* ---------- Play Store (Android) ---------- */
+  .play-wrap { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 26px; }
+  .play-wrap > * { min-width: 0; }
+  .phone {
+    width: 360px; border-radius: 38px; background: #111; padding: 10px;
+    box-shadow: 0 30px 60px -28px rgba(0,0,0,.45);
+  }
+  .screen { border-radius: 30px; overflow: hidden; background: #fff; font-family: Roboto, system-ui, sans-serif; color: #1f1f1f; }
+  .screen { aspect-ratio: 680 / 1460; height: auto; }
+  .screen-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .screen-scroll::-webkit-scrollbar { display: none; }
+  .status { display: flex; justify-content: space-between; align-items: center; padding: 10px 22px 4px; font-size: 13px; font-weight: 500; }
+  .status .cam { width: 10px; height: 10px; border-radius: 50%; background: #111; }
+  .appbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 4px; }
+  .appbar svg { width: 22px; height: 22px; fill: #444; }
+  .appbar .right { display: flex; gap: 18px; }
+  .ps-head { display: flex; gap: 16px; padding: 12px 20px 6px; align-items: center; }
+  .ps-icon { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.25); overflow: hidden; flex-shrink: 0; }
+  .ps-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .ps-name { font-size: 22px; font-weight: 500; line-height: 1.2; }
+  .ps-dev { color: var(--play); font-size: 14px; font-weight: 500; margin-top: 2px; }
+  .ps-sub { color: #5f6368; font-size: 12px; margin-top: 2px; }
+  .ps-stats { display: flex; justify-content: space-around; padding: 14px 10px 6px; text-align: center; }
+  .ps-stats div { font-size: 14px; font-weight: 500; position: relative; flex: 1; }
+  .ps-stats div + div::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: #e0e0e0; }
+  .ps-stats small { display: block; color: #5f6368; font-size: 12px; font-weight: 400; margin-top: 2px; }
+  .pegi { display: inline-block; border: 1.5px solid #1f1f1f; border-radius: 3px; font-size: 10px; font-weight: 700; padding: 0 3px; line-height: 14px; }
+  .phone .screen { color-scheme: light; }
+  .ps-install { margin: 10px 20px 4px; display: block; text-align: center; background: var(--play); color: #fff; border-radius: 20px; padding: 10px; font-weight: 500; font-size: 14px; font-family: Roboto, sans-serif; }
+  .ps-install:hover { text-decoration: none; filter: brightness(1.08); }
+  .ps-actions { display: flex; justify-content: center; gap: 26px; padding: 10px 0 6px; color: var(--play); font-size: 13px; font-weight: 500; }
+  .ps-actions span { display: inline-flex; align-items: center; gap: 6px; }
+  .ps-actions svg { width: 16px; height: 16px; fill: var(--play); }
+  .ps-banner { padding: 12px 20px 0; }
+  .ps-banner img { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .screen { position: relative; }
+  .ps-shots img { cursor: zoom-in; }
+  .ps-shots img:focus-visible { outline: 3px solid var(--play); outline-offset: 2px; }
+  .zoom { position: absolute; inset: 0; z-index: 5; background: #fff; border-radius: 30px; overflow: hidden; cursor: zoom-out; display: flex; align-items: flex-start; justify-content: center; }
+  .zoom img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .zoom-hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.6); color: #fff; font: 500 12px Roboto, sans-serif; padding: 5px 12px; border-radius: 999px; pointer-events: none; }
+  .ps-shots { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px 14px; scrollbar-width: none; }
+  .ps-shots::-webkit-scrollbar { display: none; }
+  .ps-shots img { height: 220px; width: auto; max-width: none; border-radius: 8px; flex-shrink: 0; }
+  .ps-about { padding: 4px 20px 22px; }
+  .ps-about h4 { font-size: 17px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+  .ps-about p { color: #5f6368; font-size: 14px; margin-top: 6px; line-height: 1.45; }
+  .ps-chip { display: inline-block; margin-top: 12px; font-size: 12px; border: 1px solid #dadce0; border-radius: 8px; padding: 4px 10px; color: #3c4043; }
+  .store-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .store { display: inline-flex; align-items: center; gap: 8px; background: #111; color: #fff; border-radius: 10px; padding: 8px 14px; font-size: 14px; }
+  .store svg { width: 18px; height: 18px; fill: #fff; }
+  .store:hover { text-decoration: none; background: #000; }
+
+  footer { background: #0e1c44; color: #dfe5f5; padding: 56px 0; }
+  footer h2 { color: #fff; }
+  footer p { margin-top: 10px; color: #b9c3e0; max-width: 60ch; }
+  footer .cta .btn { border-color: #fff; color: #fff; background: transparent; }
+  footer .cta .btn.primary { background: #fff; color: #0e1c44; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .play-wrap { grid-template-columns: minmax(0, 1fr); }
+    .phone { width: 100%; max-width: 360px; margin: 0 auto; pointer-events: none; }
+    .screen-scroll { overflow: hidden; overscroll-behavior: auto; touch-action: pan-y; }
+    .ps-shots { overflow: hidden; }
+    .gallery { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .hero-inner { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .tl::before { left: 6px; }
+    .entry { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-left: 28px; }
+    .entry::before { left: 0; }
+    .when { position: static; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-photo"><img src="img/hero.jpg" alt="Matthieu Chavigny with a blue bear mascot, making a heart with their hands"></div>
+    <div>
+      <span class="kicker">Portfolio for Alan</span>
+      <h1>Matthieu Chavigny</h1>
+      <div class="role">Senior Software Engineer · Health tech</div>
+      <p class="lede">I build the software doctors, care teams and patients rely on: clinical interfaces at Zoī, the support back-office at Lucis, and today Biokub and its client app Folo.</p>
+      <div class="cta">
+        <a class="btn primary js-mail" data-u="ueitttam" data-d="moc.liamg" href="#">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/chavigny">LinkedIn</a>
+      </div>
+      <div class="scroll-hint">Scroll for the story, newest first ↓</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="why wrap">
+    <div class="eyebrow">Why Alan</div>
+    <h2>I've been on every side of preventive health. Alan is where it all connects.</h2>
+    <div class="why-grid">
+      <div class="why-card"><h3>As a member</h3><p>Covered by Alan at both Zoī and Lucis. I used the app a lot: steps, journaling, and above all the chat with health professionals.</p></div>
+      <div class="why-card"><h3>As a competitor</h3><p>Back when Alan Précision was Aro, it competed directly with Lucis, and to a lesser extent with Zoī. I still follow it through Versus.care.</p></div>
+      <div class="why-card"><h3>As a builder</h3><p>People leave a check-up with a full picture of their health, then little happens. Insurance, the app, Mo and the Clinic can change that.</p></div>
+    </div>
+    <div class="clinical">
+      <h3>Medical software, used by care teams every day</h3>
+      <ul>
+        <li><strong>Zoī</strong>: the clinical interface used during every check-up. Nurses recorded every measurement in it, doctors reviewed the full results and walked patients through them.</li>
+        <li><strong>ReLyfe</strong>: the doctor and patient applications, from the medical record to emergency information.</li>
+        <li><strong>Lucis</strong>: the support back-office for blood sample kits, lab result status and contact with labs.</li>
+        <li><strong>Biokub</strong>: the practitioner dashboard and Folo, the app their clients use between sessions.</li>
+      </ul>
+      <a class="more" href="#zoi">Read how I built the Zoī clinical interface ↓</a>
+    </div>
+    <p class="commit"><strong>Full commitment.</strong> If I join Alan, I hand over Biokub entirely and work on Alan full time, with no side commitments.</p>
+  </section>
+
+  <section class="timeline wrap">
+    <div class="eyebrow">Experience</div>
+    <h2 >What I built, and for whom</h2>
+
+    <div class="tl">
+
+      <!-- Biokub + Folo -->
+      <article class="entry feature">
+        <div class="when">2026<small>Apr – now</small></div>
+        <div>
+          <div class="co"><h3>Biokub</h3><span class="title">Solo Founder</span><a class="link" href="https://www.biokub.com">biokub.com ↗</a></div>
+          <p class="ctx">Detects drift from personal biometric baselines, so coaches and doctors can act before things slip.</p>
+          <ul class="points">
+            <li>Built end to end: wearable data ingestion, per-person baselines, signal engine, practitioner dashboard and Folo, the native app for their clients.</li>
+            <li>AI session briefings for practitioners, with privacy rules: no client surname or birth date is ever sent to the model.</li>
+            <li>Paying customers include <a href="https://lelabcoaching.fr">Le Lab Coaching</a> and <a href="https://medxperformance.com">Medx Performance</a>, a performance-medicine practice that runs Biokub under its own brand as a white-label platform.</li>
+          </ul>
+          <div class="slider" aria-roledescription="carousel" aria-label="Biokub practitioner dashboard">
+            <div class="browser-bar"><i></i><i></i><i></i><span>pro.biokub.com</span><em class="count" aria-live="polite">1 / 5</em></div>
+            <div class="track" tabindex="0">
+              <figure class="slide" id="slide-triage" aria-roledescription="slide" aria-label="1 of 5">
+                <img src="img/pro-triage.jpg" alt="Morning triage: who needs attention today, with a draft message ready to send" loading="lazy">
+                <figcaption>Morning triage: who needs attention today, with a draft message ready to send</figcaption>
+              </figure>
+              <figure class="slide" id="slide-signals" aria-roledescription="slide" aria-label="2 of 5">
+                <img src="img/pro-signals.jpg" alt="Signals: every drift from a client's personal baseline, by domain and severity" loading="lazy">
+                <figcaption>Signals: every drift from a client's personal baseline, by domain and severity</figcaption>
+              </figure>
+              <figure class="slide" id="slide-overview" aria-roledescription="slide" aria-label="3 of 5">
+                <img src="img/pro-overview.jpg" alt="Client overview: active signals, 30-day HRV trend against the baseline band" loading="lazy">
+                <figcaption>Client overview: active signals, 30-day HRV trend against the baseline band</figcaption>
+              </figure>
+              <figure class="slide" id="slide-sessions" aria-roledescription="slide" aria-label="4 of 5">
+                <img src="img/pro-sessions.jpg" alt="AI session briefing: what changed since the last session, before the coach walks in" loading="lazy">
+                <figcaption>AI session briefing: what changed since the last session, before the coach walks in</figcaption>
+              </figure>
+              <figure class="slide" id="slide-nutrition" aria-roledescription="slide" aria-label="5 of 5">
+                <img src="img/pro-nutrition.jpg" alt="Nutrition: what the client logged in Folo, reviewed by the professional" loading="lazy">
+                <figcaption>Nutrition: what the client logged in Folo, reviewed by the professional</figcaption>
+              </figure>
+            </div>
+            <button class="nav prev" type="button" aria-label="Previous screen">‹</button>
+            <button class="nav next" type="button" aria-label="Next screen">›</button>
+            <div class="dots"><button class="dot" type="button" aria-label="Show slide 1" data-i="0"></button><button class="dot" type="button" aria-label="Show slide 2" data-i="1"></button><button class="dot" type="button" aria-label="Show slide 3" data-i="2"></button><button class="dot" type="button" aria-label="Show slide 4" data-i="3"></button><button class="dot" type="button" aria-label="Show slide 5" data-i="4"></button></div>
+          </div>
+          <p class="demo-note">Demo data, no real client.</p>
+
+          <div class="play-wrap">
+            <div class="phone" aria-label="Folo on the Google Play Store">
+              <div class="screen">
+                <div class="zoom" hidden role="button" tabindex="0" aria-label="Close screenshot"><img alt=""><span class="zoom-hint">Tap to go back</span></div>
+                <div class="screen-scroll">
+                <div class="status"><span>9:41</span><span class="cam"></span><span>5G ▮▮▮ 100%</span></div>
+                <div class="appbar">
+                  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                  <div class="right">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                  </div>
+                </div>
+                <div class="ps-head">
+                  <div class="ps-icon"><img src="img/folo-icon.png" alt="Folo app icon"></div>
+                  <div>
+                    <div class="ps-name">Folo</div>
+                    <div class="ps-dev">Biokub</div>
+                    <div class="ps-sub">Health &amp; Fitness</div>
+                  </div>
+                </div>
+                <div class="ps-stats">
+                  <div>100+<small>Downloads</small></div>
+                  <div><span class="pegi">3</span><small>PEGI 3</small></div>
+                </div>
+                <a class="ps-install" href="https://play.google.com/store/apps/details?id=com.biokub.folo&amp;hl=fr">Install</a>
+                <div class="ps-actions">
+                  <span><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg>Share</span>
+                  <span><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg>Add to wishlist</span>
+                </div>
+                <div class="ps-banner"><img src="img/folo-feature.jpg" alt="Folo: your health, all in one place"></div>
+                <div class="ps-shots">
+                  <img src="img/folo-01-home.jpg" alt="Folo home with health score" tabindex="0" role="button">
+                  <img src="img/folo-02-metrics.jpg" alt="Folo metrics: HRV, sleep, steps" tabindex="0" role="button">
+                  <img src="img/folo-03-messages.jpg" alt="Folo messages with a professional" tabindex="0" role="button">
+                  <img src="img/folo-04-nutrition.jpg" alt="Folo nutrition log" tabindex="0" role="button">
+                  <img src="img/folo-05-goals.jpg" alt="Folo daily goals set by the professional" tabindex="0" role="button">
+                  <img src="img/folo-06-profile.jpg" alt="Folo profile, sharing and devices" tabindex="0" role="button">
+                  <img src="img/folo-00-connect-device.jpg" alt="Folo connect a wearable" tabindex="0" role="button">
+                </div>
+                <div class="ps-about">
+                  <h4>About this app <span>→</span></h4>
+                  <p>Your health, all in one place. Recovery, sleep, nutrition and lab results, connected to your professional.</p>
+                  <span class="ps-chip">Health &amp; Fitness</span>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow">Folo · the client app</div>
+              <h3 style="font-size:24px;color:var(--navy);margin-top:8px;letter-spacing:-.01em">The patient side of Biokub, live on both stores</h3>
+              <p class="ctx" style="margin-top:10px">Practitioners see signals in the dashboard; their clients use Folo between sessions: health score, HRV and sleep trends, nutrition, daily goals set by their professional, and direct messages.</p>
+              <ul class="points">
+                <li>Native app on iOS and Android, built with Expo / React Native.</li>
+                <li>Data sharing is opt-in and controlled by the client, device by device.</li>
+                <li>Same product, two users: the professional and the person they care for.</li>
+              </ul>
+              <div class="store-links">
+                <a class="store" href="https://apps.apple.com/fr/app/folo-health/id6777023147"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.715 3.559-1.701"/></svg>App Store</a>
+                <a class="store" href="https://play.google.com/store/apps/details?id=com.biokub.folo&amp;hl=fr"><svg viewBox="0 0 24 24"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>Google Play</a>
+              </div>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">NestJS · DDD / CQRS</span><span class="tag">PostgreSQL</span><span class="tag">React 19</span><span class="tag">Expo</span><span class="tag">MCP · OAuth</span><span class="tag">LLM briefings</span></div>
+        </div>
+      </article>
+
+      <!-- Ryse -->
+      <article class="entry">
+        <div class="when">2026<small>Apr – now</small></div>
+        <div>
+          <div class="co"><h3>Ryse</h3><span class="title">CTO &amp; Partner</span><a class="link" href="https://www.rysepro.com">rysepro.com ↗</a></div>
+          <p class="ctx">The business platform wellness practitioners use for scheduling, clients and billing.</p>
+          <ul class="points">
+            <li>Took over an agency-built codebase: security audit first, then architecture and product priorities with the founder.</li>
+            <li>Came up with and built the Ryse assistant, and the MCP server on the production API behind it, so it can act on a practitioner's agenda, clients and revenue with per-account access.</li>
+            <li>Agentic delivery on Paperclip: AI agents ship code through CI gates and my review, with nightly end-to-end tests and automatic rollback.</li>
+          </ul>
+          <figure class="shot">
+            <div class="browser-bar"><i></i><i></i><i></i><span>rysepro.com</span></div>
+            <img src="img/site-ryse.jpg" alt="Ryse website">
+          </figure>
+          <figure class="shot ryse-shot">
+            <div class="ryse-stage">
+              <div class="ra" role="img" aria-label="Ryse assistant demo: a practitioner moves an appointment, then closes her calendar for the holidays, confirming each time with one click, and asks for her revenue this month.">
+                <div class="ra-head" aria-hidden="true"><span class="ra-gold">✦</span> Mon assistant Ryse</div>
+                <div class="ra-feed" aria-hidden="true"></div>
+                <div class="ra-input" aria-hidden="true"><span class="ra-draft">Écrivez votre demande…</span><span class="ra-gold">→</span></div>
+              </div>
+            </div>
+            <figcaption>"Mon assistant Ryse", as shown on rysepro.com: the practitioner asks, the assistant prepares the action, she confirms in one click (demo data)</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Mon parcours longévité -->
+      <article class="entry side">
+        <div class="when">2026<small>with Biokub</small></div>
+        <div>
+          <div class="co"><h3>Mon parcours longévité</h3><span class="title">Founder</span><a class="link" href="https://www.monparcourslongevite.com/">monparcourslongevite.com ↗</a></div>
+          <p class="ctx">A consumer longevity guide, in French and in English (My longevity roadmap), that shares its sign-in with Folo.</p>
+          <ul class="points">
+            <li>The person picks one of 9 goals (sleep, energy, joints, strength, fat loss, a sharp mind, heart health, chronic disease, sport) and gets a dated, costed plan that stays within their budget.</li>
+            <li>The plan ends on one professional, not a list or a ranking: matched on the goal, then on distance or video. Where nobody fits, it points back to the family doctor.</li>
+            <li>A practitioner directory that is free and takes no commission. Regulated professions are checked by hand against French registers (RPPS, ADELI), nothing is published without the practitioner's written approval of the exact profile, and nothing from the person's plan is ever shared with them.</li>
+          </ul>
+          <div class="gallery">
+            <figure class="shot">
+              <div class="browser-bar"><i></i><i></i><i></i><span>monparcourslongevite.com</span></div>
+              <img src="img/mpl-home.jpg" alt="Mon parcours longévité home: what is your longevity goal, with 9 goals to choose from">
+              <figcaption>"Quel est votre objectif de longévité ?": the plan starts from one goal</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="browser-bar"><i></i><i></i><i></i><span>/professionnels</span></div>
+              <img src="img/mpl-pro.jpg" alt="Public profile of Jean-Christophe Guinchard, performance coach">
+              <figcaption><a href="https://www.monparcourslongevite.com/professionnels/pro-0b5f2b07">Jean-Christophe Guinchard</a>, performance coach in Valais: a public profile, published with his approval</figcaption>
+            </figure>
+          </div>
+          <div class="tags"><span class="tag">TanStack Start</span><span class="tag">Tailwind</span><span class="tag">Hono</span><span class="tag">Clerk (shared with Folo)</span><span class="tag">PostHog</span></div>
+        </div>
+      </article>
+
+      <!-- Lucis -->
+      <article class="entry">
+        <div class="when">2025<small>Oct – Mar 2026</small></div>
+        <div>
+          <div class="co"><h3>Lucis</h3><span class="title">Founding Engineer · YC X25</span><a class="link" href="https://www.lucis.life">lucis.life ↗</a></div>
+          <p class="ctx">Preventive medicine, built around blood tests and long-term follow-up.</p>
+          <div class="lucis-grid">
+          <ul class="points">
+            <li>Built the full admin panel for the support team in under a month: blood sample kit tracking, lab result status, direct contact with labs and customers, role-based access.</li>
+            <li>Delivered the gifting feature end to end: coupon types, benefit calculation, campaign logic.</li>
+            <li>Created a shared design system on shadcn/ui, with Claude enforcing consistency across apps.</li>
+          </ul>
+          <figure class="lucis-photo"><img src="img/lucis-app.png" alt="Lucis app showing a biological age result next to a Lucis blood sample tube"></figure>
+          </div>
+          <div class="tags"><span class="tag">NestJS</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
+        </div>
+      </article>
+
+      <!-- Versus -->
+      <article class="entry side">
+        <div class="when">2025<small>side project</small></div>
+        <div>
+          <div class="co"><h3>Versus.care</h3><span class="title">Founder</span><a class="link" href="https://www.versus.care">versus.care ↗</a></div>
+          <p class="ctx">A comparator of preventive health check-ups in France, the UK and the US.</p>
+          <figure class="shot">
+            <div class="browser-bar"><i></i><i></i><i></i><span>versus.care</span></div>
+            <img src="img/site-versus.jpg" alt="Versus.care comparison of Zoī, Lucis and Alan Précision">
+          </figure>
+        </div>
+      </article>
+
+      <!-- Liri -->
+      <article class="entry side">
+        <div class="when">2023<small>alongside Zoī</small></div>
+        <div>
+          <div class="co"><h3>Liri.ai</h3><span class="title">Former co-founder</span><span class="tag">Closed</span><a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7145832772966760448/">LinkedIn post ↗</a></div>
+          <p class="ctx">A voice AI recruiter you talk to face to face, built on top of my job at Zoī, with four partners (product, back-end, HR, marketing). <a href="https://sbertrand.com/portraits/matthieu-chavigny-et-stephane-brito">Portrait ↗</a></p>
+          <ul class="points">
+            <li>Real-time 3D avatar that runs a job interview by voice, in 18 languages, then scores soft and hard skills in a detailed report.</li>
+            <li>Free interview practice for candidates, and automated first-round interviews for companies.</li>
+            <li>Spoke to business leaders about bringing AI into their companies (Club ETI, "Jeudi du digital").</li>
+          </ul>
+          <figure class="liri-flow" style="margin-top:18px" aria-label="Liri pipeline: voice to text in the browser, FastAPI, ChatGPT, Amazon Polly voice and visemes, React 3D avatar in the browser">
+<pre class="mermaid">
+flowchart LR
+  A["Browser<br/>voice to text API"] --> B["FastAPI<br/>(Python)"]
+  B --> C["LLM<br/>ChatGPT"]
+  C --> D["Amazon Polly<br/>voice + visemes"]
+  D --> E["Browser<br/>React 3D avatar, lip sync"]
+</pre>
+            <figcaption>How a spoken answer travels through Liri</figcaption>
+          </figure>
+          <div class="tags"><span class="tag">Speech-to-text</span><span class="tag">FastAPI</span><span class="tag">LLM</span><span class="tag">Amazon Polly + visemes</span><span class="tag">React 3D avatar</span></div>
+        </div>
+      </article>
+
+      <!-- Zoi -->
+      <article class="entry feature" id="zoi">
+        <div class="when">2022<small>Apr – Jul 2025</small></div>
+        <div>
+          <div class="co"><h3>Zoī</h3><span class="title">Lead Front-End Engineer</span><a class="link" href="https://www.zoi.com">zoi.com ↗</a></div>
+          <p class="ctx">Preventive health clinic in Paris: full medical check-ups, results and long-term follow-up.</p>
+          <div class="zoi-grid">
+          <div class="story">
+            <p>I built from scratch the main clinical interface used during every check-up. Nurses and the care team recorded every measurement in it as the check-up happened, and doctors reviewed the complete results in one place.</p>
+            <p>The bar was reliability: in a medical context, a wrong unit or a misread measurement is not a cosmetic bug. Units and values were consistent everywhere, and the interface stayed fast even with a full patient file open.</p>
+            <p>Doctors also walked each patient through their results on that same interface, a big part of Zoī's very high NPS. We measured internal satisfaction with our tools and had continuous feedback from nurses and doctors, which shaped my next priorities.</p>
+          </div>
+            <figure class="zoi-photo">
+              <img src="img/zoi-center.jpg" alt="Curved wooden ceiling and skylight inside the Zoī center in Paris">
+              <figcaption>The Zoī center, Paris · photo zoi.com</figcaption>
+            </figure>
+          </div>
+          <ul class="points">
+            <li>Internal tools for clinicians, operations and support: patient journeys, results, recommendations and prescriptions.</li>
+            <li>First year, reinforcing the back-end team (Node.js): role-based access across internal apps handling health data, and a file storage system with access rules and lifecycle.</li>
+            <li>Hired and onboarded 3 engineers; weekly 1:1s, performance reviews, code review standards.</li>
+          </ul>
+          <div class="tags"><span class="tag">Remix</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">GitLab CI/CD</span></div>
+          <figure class="team-photo"><img src="img/zoi-team.jpg" alt="The Zoī team on a deck by the sea at sunset, faces blurred except Matthieu's, marked by a green arrow" loading="lazy"><figcaption><span class="q">“Still my best professional adventure, as much for the company's ambition as for the people.”</span><span class="who">With the Zoī team, during a fantastic offsite</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- Bonnes affaires sur Amazon -->
+      <article class="entry side">
+        <div class="when">2021<small>side project</small></div>
+        <div>
+          <div class="co"><h3>Bonnes affaires sur Amazon</h3><span class="title">Creator</span><span class="tag">Closed</span><a class="link" href="https://www.youtube.com/@bonnesaffairessuramazon4447">YouTube ↗</a><a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:6917455721789829120/">LinkedIn post ↗</a></div>
+          <p class="ctx">A fully automated YouTube channel of product comparisons: one small config file in, a finished and uploaded video out, with an Amazon affiliate link.</p>
+          <figure class="liri-flow" style="margin-top:14px" aria-label="Pipeline: config, Amazon scraping, keyword extraction, text to speech, talking avatar, Remotion render, thumbnail, YouTube upload, affiliate sales, then exclusion from Amazon Associates">
+<pre class="mermaid">
+flowchart TB
+  subgraph make ["Make the video"]
+    direction LR
+    A["config.json<br/>product + tracking ID"] --> B["Scraping<br/>top products,<br/>features, reviews"] --> C["Keywords<br/>YAKE"] --> D["Text to speech<br/>Google Cloud"] --> E["Talking avatar<br/>speech-driven<br/>animation"]
+  end
+  subgraph ship ["Ship it"]
+    direction LR
+    F["Video render<br/>Remotion"] --> G["Thumbnail<br/>HTML to image"] --> H["YouTube<br/>upload"] --> I(["Affiliate sales"]) --> J(["Excluded from<br/>Amazon Associates"])
+  end
+  make --> ship
+</pre>
+            <figcaption>Airtable picks the next product, a cron job in Docker runs the 9 steps, no human in the loop</figcaption>
+          </figure>
+          <ul class="points">
+            <li>Every video was rendered with Remotion, which builds videos from React components: the same framework Claude now uses to generate videos.</li>
+            <li>20 videos published on the channel, and several affiliate sales from the very first ones: the proof of concept worked.</li>
+            <li>On 25 April 2022, Amazon Associates closed the account: the channel used words and visuals protected by the Amazon brand without approval, against their trademark guidelines.</li>
+          </ul>
+          <div class="amz-thumbs">
+              <img src="img/amz-thumb1.jpg" alt="Auto-generated thumbnail: 5 best pillar drills" loading="lazy">
+          </div>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Remotion</span><span class="tag">Google Cloud TTS</span><span class="tag">YAKE</span><span class="tag">Airtable</span><span class="tag">Docker</span></div>
+        </div>
+      </article>
+
+      <!-- ReLyfe -->
+      <article class="entry">
+        <div class="when">2020<small>Jun – 2022</small></div>
+        <div>
+          <div class="co"><h3>ReLyfe</h3><span class="title">Lead Front-End Engineer</span></div>
+          <p class="ctx">Medical intelligence.</p>
+          <ul class="points">
+            <li>Built the doctor and patient applications in React and TypeScript, with a Storybook design system and CI.</li>
+          </ul>
+          <figure class="relyfe">
+            <div class="relyfe-devices">
+              <img class="d" src="img/relyfe-desktop.png" alt="ReLyfe patient dashboard on desktop: medical files, records and quick access">
+              <img class="m" src="img/relyfe-mobile.png" alt="ReLyfe mobile app: public profile and emergency information">
+            </div>
+            <figcaption>The patient side of ReLyfe: medical record, documents and emergency information, on web and mobile (demo profile)</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- PNG Draw -->
+      <article class="entry side">
+        <div class="when">2015<small>side project</small></div>
+        <div>
+          <div class="co"><h3>PNG Draw</h3><span class="title">Creator</span><a class="link" href="https://github.com/alumbo/js-png-draw">GitHub ↗</a></div>
+          <div class="lucis-grid pong-grid">
+          <div>
+            <p class="ctx">"Just for fun": a tiny JavaScript engine that draws every frame pixel by pixel and encodes it to PNG itself, without canvas. Pong as the demo: click it, then play with the keyboard.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">PNG encoding</span><span class="tag">TweenLite</span></div>
+          </div>
+          <figure class="pong">
+            <div class="pong-frame"><iframe src="https://alumbo.github.io/js-png-draw/demo/pong/" title="Pong, rendered frame by frame as PNG images" loading="lazy"></iframe></div>
+            <figcaption><a href="https://alumbo.github.io/js-png-draw/demo/pong/">Play full screen ↗</a></figcaption>
+          </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Muuuuusic -->
+      <article class="entry side">
+        <div class="when">2014<small>side project</small></div>
+        <div>
+          <div class="co"><h3>Muuuuusic</h3><span class="title">Creator</span><span class="tag">Closed</span><a class="link" href="https://web.archive.org/web/20141221054606/http://www.muuuuusic.com/">Archive ↗</a></div>
+          <div class="lucis-grid pong-grid">
+          <div>
+            <p class="ctx">"Listen to new music with your favorite video playlists": non-stop music video playlists, built from what FM radios were playing.</p>
+            <ul class="points">
+              <li>Scraped the playlists of FM radio stations and matched every track to its music video on YouTube.</li>
+              <li>Playlists by genre (Hits, Classic Rock, New Country, Relaxing) and by country (USA, UK, France), with search, sharing and keyboard shortcuts.</li>
+            </ul>
+            <div class="tags"><span class="tag">Scraping</span><span class="tag">YouTube API</span><span class="tag">JavaScript</span></div>
+          </div>
+          <figure class="bousteur"><img src="img/muuuuusic.jpg" alt="Muuuuusic home page: music genres Hits, Classic Rock, New Country and Relaxing" loading="lazy"></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Earlier -->
+      <article class="entry">
+        <div class="when">2007<small>– 2020</small></div>
+        <div>
+          <div class="co"><h3>BETC and agencies</h3><span class="title">Front-End Lead, freelance</span></div>
+          <ul class="points">
+            <li>Danone: front-end lead on a multi-country CRM and loyalty platform with millions of monthly users.</li>
+            <li>Also Europcar, AXA, Carrefour, FDJ, Ray-Ban, Uriage.</li>
+            <li>Agencies along the way: BETC, Marcel (Publicis), Havas, Euro RSCG 4D, Rapp, Herv&amp;B, then freelance.</li>
+          </ul>
+          <div class="agency-grid">
+              <figure class="ag"><img src="img/agency-danone.jpg" alt="Danone: Dan’On, multi-country CRM and loyalty platform" loading="lazy"><figcaption><strong>Danone</strong>Dan’On, multi-country CRM and loyalty platform</figcaption></figure>
+              <figure class="ag"><img src="img/agency-cartier.jpg" alt="Cartier: Rouge Cartier, creations and news magazine" loading="lazy"><figcaption><strong>Cartier</strong>Rouge Cartier, creations and news magazine</figcaption></figure>
+              <figure class="ag"><img src="img/agency-ftvpub.jpg" alt="France Télévisions Publicité: Ad sales site for the TV channels" loading="lazy"><figcaption><strong>France Télévisions Publicité</strong>Ad sales site for the TV channels</figcaption></figure>
+              <figure class="ag"><img src="img/agency-puiforcat.jpg" alt="Puiforcat: Silverware maison, Champagne collection" loading="lazy"><figcaption><strong>Puiforcat</strong>Silverware maison, Champagne collection</figcaption></figure>
+              <figure class="ag"><img src="img/agency-culturebd.jpg" alt="CultureBD: Comics portal: albums, reviews, community" loading="lazy"><figcaption><strong>CultureBD</strong>Comics portal: albums, reviews, community</figcaption></figure>
+              <figure class="ag"><img src="img/agency-tousalon.jpg" alt="Tousalon: Furniture retail, catalogue and stores" loading="lazy"><figcaption><strong>Tousalon</strong>Furniture retail, catalogue and stores</figcaption></figure>
+              <figure class="ag"><img src="img/agency-rcp.jpg" alt="RCP: Production company, showreel and client space" loading="lazy"><figcaption><strong>RCP</strong>Production company, showreel and client space</figcaption></figure>
+              <figure class="ag"><img src="img/agency-descheval.jpg" alt="Des Cheval: Illustration agency, artists portfolio" loading="lazy"><figcaption><strong>Des Cheval</strong>Illustration agency, artists portfolio</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Teaching -->
+      <article class="entry">
+        <div class="when">2007<small>– 2012</small></div>
+        <div>
+          <div class="co"><h3>Université François Rabelais</h3><span class="title">University lecturer</span></div>
+          <div class="lucis-grid pong-grid">
+          <ul class="points">
+            <li>Taught object-oriented programming in ActionScript 3 for five years, to DUT and Licence students at the IUT de Blois, alongside my first agency jobs.</li>
+            <li>About 15 days a year: from classes to the projects students built on their own.</li>
+          </ul>
+          <figure class="bousteur"><img src="img/teaching.jpg" alt="Computer lab at the IUT de Blois during a class" loading="lazy"></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bousteur -->
+      <article class="entry side">
+        <div class="when">2007<small>side project</small></div>
+        <div>
+          <div class="co"><h3>Bousteur</h3><span class="title">Creator</span><span class="tag">Closed</span><a class="link" href="https://web.archive.org/web/20070324073710/http://www.bousteur.com/">Archive ↗</a></div>
+          <p class="ctx">"L'agitateur de petites annonces": a meta search engine for classified ads.</p>
+          <div class="lucis-grid">
+          <ul class="points">
+            <li>Scrapers that collected classified ads from many sites into one index.</li>
+            <li>One search box across all of them, with an advanced mode and a tag cloud of what people were looking for.</li>
+          </ul>
+          <figure class="bousteur"><img src="img/bousteur.png" alt="Bousteur home page: search box and a tag cloud of popular classified ad searches"></figure>
+          </div>
+          <div class="tags"><span class="tag">Scraping</span><span class="tag">Search</span></div>
+        </div>
+      </article>
+
+      <!-- Lycos keywords -->
+      <article class="entry side">
+        <div class="when">2002<small>age 16, high school</small></div>
+        <div>
+          <div class="co"><h3>Search traffic experiment</h3><span class="title">Creator</span><span class="tag">Closed</span></div>
+          <p class="ctx">My first scraper, and my first lesson in what not to do with other people's brands.</p>
+          <ul class="points">
+            <li>Lycos published a live feed of the latest searches typed on its engine. I scraped it and republished the keywords, hidden in the page markup, to pull in search traffic.</li>
+            <li>Monetised with ads for phone logos and ringtones: about €1,000 in the first month.</li>
+            <li>Closed after a law firm called my parents: a trademark had ended up among the keywords.</li>
+          </ul>
+          <div class="tags"><span class="tag">Scraping</span><span class="tag">SEO</span><span class="tag">Ads</span></div>
+        </div>
+      </article>
+
+      <!-- Simpsons -->
+      <article class="entry side">
+        <div class="when">2001<small>age 14</small></div>
+        <div>
+          <div class="co"><h3>My first website</h3><span class="title">A Simpsons fan site</span><a class="link" href="https://web.archive.org/web/20030418/http://www.chez.com:80/simps/indexx.html">Archive ↗</a></div>
+          <div class="lucis-grid pong-grid">
+          <div>
+            <p class="ctx">Built at 14, learning HTML from the CommentÇaMarche tutorials, and hosted for free on chez.com. Online thanks to one of the first unlimited internet plans in France: AOL, 99 francs a month, launched in summer 2000.</p>
+            <ul class="points">
+              <li>Animated GIFs, images, news, sounds, wallpapers, a forum and a hit counter: everything a fan site needed in 2001.</li>
+              <li>Where it all started: still building for the web, 25 years later.</li>
+            </ul>
+            <figure class="aol"><img src="img/aol-2000.jpg" alt="AOL ad from 2000: unlimited internet, everything included, 99 francs a month" loading="lazy"><figcaption>The AOL ad of the time</figcaption></figure>
+          </div>
+          <figure class="bousteur"><img src="img/simpsons.jpg" alt="Simpsons fan site: a menu of colored buttons and a History page on Matt Groening and the first drawings of the family" loading="lazy"></figure>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="side-more">
+      <div>
+        <h3>Side projects</h3>
+        <p>A consumer longevity guide, a check-up comparator, a voice AI recruiter, a fully automated YouTube channel, a pixel-by-pixel Pong engine and my first website at 14. Hidden by default, one click away.</p>
+      </div>
+      <button class="side-toggle inline" type="button" role="switch" aria-checked="false" data-side-toggle><span>Show side projects</span><span class="track" aria-hidden="true"></span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow" style="color:#9fb3ea">Next step</div>
+    <h2>Let's build the tools Alan's doctors use every day.</h2>
+    <p>Paris · French (native), English (fluent). Ready to hand over Biokub entirely and work on Alan full time.</p>
+    <div class="cta">
+      <a class="btn primary js-mail" data-u="ueitttam" data-d="moc.liamg" href="#">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/chavigny">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.slider').forEach(function (root) {
+    var track = root.querySelector('.track');
+    var slides = root.querySelectorAll('.slide');
+    var dots = root.querySelectorAll('.dot');
+    var count = root.querySelector('.count');
+    var cur = 0;
+    function mark(i) {
+      cur = i;
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+    }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      track.scrollTo({ left: i * track.clientWidth });
+      mark(i);
+    }
+    root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
+    root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.i); }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    var t;
+    track.addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 80);
+    });
+    mark(0);
+  });
+</script>
+
+<script>
+  document.querySelectorAll('.screen').forEach(function (screen) {
+    var zoom = screen.querySelector('.zoom');
+    if (!zoom) return;
+    var big = zoom.querySelector('img');
+    var last = null;
+    function open(img) {
+      last = img;
+      big.src = img.src; big.alt = img.alt;
+      zoom.hidden = false;
+      zoom.focus();
+    }
+    function close() {
+      zoom.hidden = true;
+      if (last) last.focus();
+    }
+    screen.querySelectorAll('.ps-shots img').forEach(function (img) {
+      img.addEventListener('click', function () { open(img); });
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+    });
+    zoom.addEventListener('click', close);
+    zoom.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } });
+  });
+</script>
+
+<script>
+  (function () {
+    var root = document.querySelector('.ra'); if (!root) return;
+    var feed = root.querySelector('.ra-feed'), draftEl = root.querySelector('.ra-draft');
+    var NB = '\u00a0', NNB = '\u202f';
+    var TURNS = [
+      { q: 'Décale le rendez-vous de Marie de demain 8h30 à jeudi 10h',
+        card: { t: 'Déplacer ce rendez-vous' + NB + '?', l: ['Massage deep tissue · Marie L.', 'Demain 8h30 → <b>jeudi 10h00</b>'], ok: '✓ Rendez-vous déplacé à jeudi 10h00' } },
+      { q: 'Ferme mon planning du 24 décembre au 2 janvier',
+        card: { t: 'Fermer votre planning' + NB + '?', l: ['Du <b>24 décembre au 2 janvier</b> inclus.', 'Aucun rendez-vous prévu sur ces dates.'], ok: '✓ Planning fermé du 24/12 au 02/01' } },
+      { q: 'Où en est mon chiffre d’affaires ce mois-ci' + NB + '?',
+        text: 'Ce mois-ci, vous avez encaissé <b>4' + NNB + '860' + NB + '€</b> sur 52 rendez-vous' + NB + ': deux fois plus qu’en octobre… mais vous aviez pris deux semaines de vacances.' }
+    ];
+    var T = { start: 700, perChar: 36, beforeSend: 350, thinking: 1000, press: 1400, pressed: 300, between: 1300, hold: 5000, fade: 600 };
+    var tl = [], t = T.start;
+    TURNS.forEach(function (turn) {
+      var a = { typeStart: t }; a.sent = t + turn.q.length * T.perChar + T.beforeSend; a.replied = a.sent + T.thinking;
+      a.pressedAt = turn.card ? a.replied + T.press : a.replied; a.doneAt = turn.card ? a.pressedAt + T.pressed : a.replied;
+      tl.push(a); t = a.doneAt + T.between;
+    });
+    var TOTAL = tl[tl.length - 1].doneAt + T.hold + T.fade;
+    function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function reply(turn, state) {
+      if (state === 'thinking') return '<div class="ra-row bot"><span class="ra-dots"><i></i><i></i><i></i></span></div>';
+      if (turn.text) return '<div class="ra-row bot"><p class="ra-bubble">' + turn.text + '</p></div>';
+      var c = turn.card, h = '<div class="ra-row bot"><div class="ra-card"><p class="t">' + c.t + '</p>';
+      c.l.forEach(function (l) { h += '<p class="l">' + l + '</p>'; });
+      h += state === 'done' ? '<p class="ok">' + c.ok + '</p>'
+        : '<div class="ra-btns"><span class="no">Annuler</span><span class="yes' + (state === 'pressed' ? ' pressed' : '') + '">Confirmer</span></div>';
+      return h + '</div></div>';
+    }
+    var lastKey = '';
+    function render(time) {
+      var key = [], html = '', draft = '';
+      TURNS.forEach(function (turn, i) {
+        var a = tl[i];
+        if (time < a.typeStart) return;
+        if (time < a.sent) { draft = turn.q.slice(0, Math.floor((time - a.typeStart) / T.perChar)); return; }
+        var st = time >= a.doneAt ? 'done' : time >= a.pressedAt ? 'pressed' : time >= a.replied ? 'shown' : 'thinking';
+        key.push(i + st); html += '<div class="ra-row me"><p class="ra-bubble">' + esc(turn.q) + '</p></div>' + reply(turn, st);
+      });
+      var k = key.join('|');
+      if (k !== lastKey) { feed.innerHTML = html; lastKey = k; }
+      draftEl.textContent = draft || 'Écrivez votre demande…';
+      draftEl.classList.toggle('typing', !!draft);
+      var fadeStart = TOTAL - T.fade;
+      feed.style.opacity = time <= fadeStart ? 1 : 1 - (time - fadeStart) / T.fade;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { render(TOTAL - T.fade); return; }
+    var elapsed = 0, last = null, frame = 0;
+    function tick(now) {
+      if (last !== null) elapsed = (elapsed + now - last) % TOTAL;
+      last = now; render(elapsed); frame = requestAnimationFrame(tick);
+    }
+    render(TOTAL - T.fade);
+    new IntersectionObserver(function (entries) {
+      cancelAnimationFrame(frame); last = null;
+      if (entries.some(function (e) { return e.isIntersecting; })) frame = requestAnimationFrame(tick);
+    }, { threshold: 0.3 }).observe(root);
+  })();
+</script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', fontFamily: 'Plus Jakarta Sans, system-ui, sans-serif' });
+  // Hidden diagrams (side projects off) render with zero size, so only render the visible ones, and the rest when shown.
+  const renderVisible = () => {
+    const nodes = [...document.querySelectorAll('pre.mermaid:not([data-processed])')].filter((n) => n.offsetParent !== null);
+    if (nodes.length) mermaid.run({ nodes });
+  };
+  renderVisible();
+  document.addEventListener('sidetoggle', renderVisible);
+</script>
+<script>
+  document.querySelectorAll('.js-mail').forEach(function (a) {
+    var r = function (x) { return x.split('').reverse().join(''); };
+    var m = r(a.dataset.u) + '\u0040' + r(a.dataset.d);
+    a.href = 'mai' + 'lto:' + m;
+    a.textContent = m;
+  });
+</script>
+
+<button class="side-toggle" type="button" role="switch" aria-checked="false" data-side-toggle><span>Show side projects</span><span class="track" aria-hidden="true"></span></button>
+<script>
+  (function () {
+    var btns = document.querySelectorAll('[data-side-toggle]'), root = document.documentElement, KEY = 'show-side-projects';
+    var count = document.querySelectorAll('.entry.side').length;
+    document.querySelectorAll('[data-side-count]').forEach(function (el) { el.textContent = count; });
+    function set(on) {
+      btns.forEach(function (b) { b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      root.classList.toggle('hide-side', !on);
+      document.dispatchEvent(new Event('sidetoggle'));
+    }
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    set(saved === '1');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-checked') !== 'true';
+        set(on);
+        try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+        if (on) {
+          var first = document.querySelector('.entry.side');
+          var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (first) requestAnimationFrame(function () { first.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
